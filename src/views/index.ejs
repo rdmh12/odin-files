@@ -9,6 +9,8 @@
   <body>
     <div id="root">
 			<% if (locals.user) { %>
+			<a href="/files">Files</a>
+			<a href="/upload">Upload file</a>
 			<div>Logged in as <span class="bold"><%= user.username %></span></div>
 			<a href="/logout">Log out</a>
 			<% } else { %>

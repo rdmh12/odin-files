@@ -11,15 +11,15 @@ passport.use(
 		});
 
 		if (user && (await bcrypt.compare(password, user.password))) {
-			return done(null, user.id);
+			return done(null, user);
 		} else {
 			return done(null, false, { message: "Incorrect username or password" });
 		}
 	}),
 );
 
-passport.serializeUser((id, done) => {
-	return done(null, id);
+passport.serializeUser((user, done) => {
+	return done(null, user.id);
 });
 
 passport.deserializeUser(async (id, done) => {
@@ -42,4 +42,26 @@ export function logout(req: Request, res: Response, next: NextFunction) {
 		if (err) return next(err);
 		return res.redirect("/");
 	});
+}
+
+export function authenticatedOnly(
+	req: Request,
+	res: Response,
+	next: NextFunction,
+) {
+	if (!req.isAuthenticated())
+		return res.status(401).render("index", {
+			content: "error",
+			message: "401: Unauthorized",
+		});
+	return next();
+}
+
+export function unauthenticatedOnly(
+	req: Request,
+	res: Response,
+	next: NextFunction,
+) {
+	if (req.isAuthenticated()) return res.redirect("/");
+	return next();
 }

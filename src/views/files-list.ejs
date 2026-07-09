@@ -1,0 +1,28 @@
+<h1>Files</h1>
+
+<table>
+	<tr>
+		<th class="stretch">Name</th>
+		<th>Size</th>
+		<th>Uploaded</th>
+		<th></th>
+	</tr>
+
+<% files.forEach((file) => { %>
+	<tr>
+		<td class="stretch"><%= file.name %></td>
+		<td><%= file.size %></td>
+		<td><%= file.uploadedAt.toLocaleString() %></td>
+		<td>
+			<div class="flex-row gap-s">
+				<a href="/files/<%= file.id %>/edit" class="button">Edit</a>
+				<form action="/files/<%= file.id %>/delete" method="post">
+					<button type="submit">Delete</button>
+				</form>
+				<a href="/files/<%= file.id %>/download" class="button">Download</a>
+			</div>
+		</td>
+	</tr>
+<% }) %>
+
+</table>

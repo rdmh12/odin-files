@@ -9,5 +9,6 @@ await prisma.user.createMany({
 	data: [
 		{ username: "user1", password: await bcrypt.hash("user1", 10) },
 		{ username: "user2", password: await bcrypt.hash("user2", 10) },
+		{ username: "user3", password: await bcrypt.hash("user3", 10) },
 	],
 });

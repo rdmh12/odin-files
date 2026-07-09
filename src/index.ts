@@ -6,12 +6,17 @@ import express, {
 	type Response,
 } from "express";
 import session from "express-session";
+import multer from "multer";
 import passport from "passport";
 import * as auth from "./auth";
+import * as constants from "./constants";
+import * as files from "./controllers/files";
 import * as login from "./controllers/login";
+import * as upload from "./controllers/upload";
 import prisma from "./prisma";
 
 const app = express();
+const uploader = multer({ dest: constants.storageDirectory });
 
 app.set("views", path.join("src", "views"));
 app.set("view engine", "ejs");
@@ -37,6 +42,7 @@ app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 
 app.use((req, res, next) => {
+	req.prisma = prisma;
 	res.locals.user = req.user;
 	return next();
 });
@@ -47,9 +53,37 @@ app.get("/", (_req: Request, res: Response) => {
 	});
 });
 
-app.get("/login", login.get);
-app.post("/login", auth.login);
-app.get("/logout", auth.logout);
+app.get("/login", auth.unauthenticatedOnly, login.get);
+app.post("/login", auth.unauthenticatedOnly, auth.login);
+app.get("/logout", auth.authenticatedOnly, auth.logout);
+app.get("/upload", auth.authenticatedOnly, upload.get);
+app.post("/upload", uploader.single("file"), upload.post);
+app.get("/files", auth.authenticatedOnly, files.list);
+app.post(
+	"/files/:id/delete",
+	auth.authenticatedOnly,
+	files.idValidator,
+	files.deletePost,
+);
+app.get(
+	"/files/:id/edit",
+	auth.authenticatedOnly,
+	files.idValidator,
+	files.editGet,
+);
+app.post(
+	"/files/:id/edit",
+	auth.authenticatedOnly,
+	files.idValidator,
+	files.fileValidator,
+	files.editPost,
+);
+app.get(
+	"/files/:id/download",
+	auth.authenticatedOnly,
+	files.idValidator,
+	files.download,
+);
 
 app.use((_req: Request, res: Response) => {
 	res.status(404).render("index", {
