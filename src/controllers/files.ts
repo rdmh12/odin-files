@@ -5,12 +5,19 @@ import { body, matchedData, param, validationResult } from "express-validator";
 import * as constants from "../constants";
 
 export async function list(req: Request, res: Response) {
+	const userId = req.user!.id;
+
+	const directories = await req.prisma.directory.findMany({
+		where: { userId },
+	});
+
 	const files = await req.prisma.file.findMany({
-		where: { userId: req.user!.id },
+		where: { userId, directoryId: null },
 	});
 
 	return res.render("index", {
 		content: "files-list",
+		directories,
 		files,
 	});
 }

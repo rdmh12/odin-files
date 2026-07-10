@@ -1,0 +1,5 @@
+<h1>Create directory</h1>
+<form action="/directory/new" method="post">
+	<input type="text" name="name" placeholder="Name of directory" />
+	<button type="submit"><%= (action === "new") ? "Create" : "Save" %></button>
+</form>

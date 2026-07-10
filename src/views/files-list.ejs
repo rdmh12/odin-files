@@ -1,5 +1,7 @@
 <h1>Files</h1>
 
+<a href="/directory/new">Create directory</a>
+
 <table>
 	<tr>
 		<th class="stretch">Name</th>
@@ -7,6 +9,14 @@
 		<th>Uploaded</th>
 		<th></th>
 	</tr>
+
+<% directories.forEach((directory) => { %>
+	<tr>
+		<td class="stretch" colspan=3><%= directory.name %></td>
+		<td>
+		</td>
+	</tr>
+<% }) %>
 
 <% files.forEach((file) => { %>
 	<tr>

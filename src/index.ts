@@ -10,6 +10,7 @@ import multer from "multer";
 import passport from "passport";
 import * as auth from "./auth";
 import * as constants from "./constants";
+import * as directory from "./controllers/directory";
 import * as files from "./controllers/files";
 import * as login from "./controllers/login";
 import * as upload from "./controllers/upload";
@@ -83,6 +84,13 @@ app.get(
 	auth.authenticatedOnly,
 	files.idValidator,
 	files.download,
+);
+app.get("/directory/new", auth.authenticatedOnly, directory.newGet);
+app.post(
+	"/directory/new",
+	auth.authenticatedOnly,
+	directory.formValidator,
+	directory.newPost,
 );
 
 app.use((_req: Request, res: Response) => {
