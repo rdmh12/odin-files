@@ -85,6 +85,19 @@ app.get(
 	files.idValidator,
 	files.download,
 );
+app.get(
+	"/directory/:id/edit",
+	auth.authenticatedOnly,
+	directory.idValidator,
+	directory.editGet,
+);
+app.post(
+	"/directory/:id/edit",
+	auth.authenticatedOnly,
+	directory.idValidator,
+	directory.formValidator,
+	directory.editPost,
+);
 app.get("/directory/new", auth.authenticatedOnly, directory.newGet);
 app.post(
 	"/directory/new",

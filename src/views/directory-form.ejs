@@ -1,5 +1,10 @@
-<h1>Create directory</h1>
-<form action="/directory/new" method="post">
-	<input type="text" name="name" placeholder="Name of directory" />
-	<button type="submit"><%= (action === "new") ? "Create" : "Save" %></button>
+<h1><%= (actionType === "new") ? "Create directory" : "Update directory" %></h1>
+<div>
+</div>
+<form action="<%= actionPath %>" method="post" class="flex-col gap-m">
+	<input type="text" name="name" placeholder="Name of directory" value="<%= locals.directory ? directory.name : "" %>" required />
+	<% if (errors.name) { %>
+	<div class="input-error"><%= errors.name.msg %></div>
+	<% } %>
+	<button type="submit"><%= (actionType === "new") ? "Create" : "Save" %></button>
 </form>
