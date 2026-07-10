@@ -1,6 +1,15 @@
 <form action="/files/<%= file.id %>/edit" method="post" class="flex-col gap-m">
 	<label for="name">Name</label>
-	<input type="text" name="name" id="name" value="<%= file.name %>" />
+	<input type="text" name="name" id="name" value="<%= file.name %>" required />
+	<div class="flex-col gap-s">
+		<label for="directory">Directory</label>
+		<select name="directoryId" id="directory">
+			<option value="0">--none--</option>
+			<% directories.forEach((directory) => { %>
+			<option value="<%= directory.id %>"><%= directory.name %></option>
+			<% }) %>
+		</select>
+	</div>
 	<% if (errors.name) { %>
 	<div class="input-error"><%= errors.name.msg %></div>
 	<% } %>

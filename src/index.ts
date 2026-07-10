@@ -76,7 +76,7 @@ app.post(
 	"/files/:id/edit",
 	auth.authenticatedOnly,
 	files.idValidator,
-	files.fileValidator,
+	files.formValidator,
 	files.editPost,
 );
 app.get(

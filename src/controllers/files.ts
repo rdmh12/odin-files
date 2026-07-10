@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { NextFunction, Request, Response } from "express";
-import { body, matchedData, param, validationResult } from "express-validator";
+import { body, CustomValidator, matchedData, param, validationResult } from "express-validator";
 import * as constants from "../constants";
 
 export async function list(req: Request, res: Response) {
@@ -34,28 +34,40 @@ export async function editGet(req: Request, res: Response, next: NextFunction) {
 
 	if (file == null) return next("route");
 
+	const directories = await req.prisma.directory.findMany({
+		where: { userId: req.user!.id },
+		orderBy: { name: "asc" },
+	});
+
 	res.render("index", {
 		content: "files-edit",
 		file,
+		directories,
 		errors: {},
 	});
 }
 
 export async function editPost(req: Request, res: Response) {
 	const result = validationResult(req);
-	const file = matchedData(req, { onlyValidData: false });
+	const { id, name, directoryId } = matchedData(req, { onlyValidData: false });
 
 	if (!result.isEmpty()) {
+		const directories = await req.prisma.directory.findMany({
+			where: { userId: req.user!.id },
+			orderBy: { name: "asc" },
+		});
+
 		return res.status(400).render("index", {
 			content: "files-edit",
-			file,
+			file: { name, directoryId },
+			directories,
 			errors: result.mapped(),
 		});
 	}
 
 	await req.prisma.file.update({
-		data: { name: file.name },
-		where: { id: Number(file.id) },
+		data: { name, directoryId },
+		where: { id: Number(id) },
 	});
 
 	res.redirect("/files");
@@ -74,7 +86,7 @@ export async function deletePost(
 		where: { id },
 	});
 
-	if (file === null || file.userId !== req.user!.id) return next("route");
+	if (file === null) return next("route");
 
 	await req.prisma.file.delete({
 		where: { id },
@@ -114,8 +126,30 @@ export async function download(
 	});
 }
 
-export const idValidator = [param("id").isInt({ min: 1 })];
+const fileIdValidator: CustomValidator = async (id, { req }) => {
+	const userId = req.user!.id;
+	const prisma = (req as Request).prisma;
+	const file = await prisma.file.findUnique({ where: { id: Number(id), userId } });
 
-export const fileValidator = [
+	console.error("invalid file id");
+
+	if (file == null) throw new Error();
+};
+
+const directoryIdValidator: CustomValidator = async (id, { req }) => {
+	const userId = req.user!.id;
+	const prisma = (req as Request).prisma;
+	const directory = await prisma.directory.findUnique({
+		where: { id, userId },
+	});
+
+	if (directory == null) throw new Error("Invalid directory");
+};
+
+export const idValidator = [param("id").isInt({ min: 1 }).custom(fileIdValidator)];
+
+export const formValidator = [
 	body("name").trim().notEmpty().withMessage("File name can't be empty"),
+	body("directory").isInt({ min: 1 }).withMessage("Invalid directory ID")
+		.custom(directoryIdValidator),
 ];
