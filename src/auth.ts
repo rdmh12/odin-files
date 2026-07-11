@@ -49,7 +49,11 @@ export function authenticatedOnly(
 	res: Response,
 	next: NextFunction,
 ) {
-	if (!req.isAuthenticated()) return res.render("index", { content: "401" });
+	if (!req.isAuthenticated())
+		return res.status(401).render("index", {
+			content: "error",
+			message: "401: Unauthorized",
+		});
 	return next();
 }
 

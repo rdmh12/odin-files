@@ -9,8 +9,10 @@
   <body>
     <div id="root">
 			<div class="flex-row gap-m">
+				<a href="/">Home</a>
 				<% if (locals.user) { %>
 				<div class="stretch">Logged in as <span class="bold"><%= user.username %></span></div>
+				<a href="/upload">Upload file</a>
 				<a href="/logout">Log out</a>
 				<% } else { %>
 				<a href="/login">Log in</a>

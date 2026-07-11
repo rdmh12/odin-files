@@ -10,6 +10,8 @@ import passport from "passport";
 import * as auth from "./auth";
 import * as login from "./controllers/login";
 import prisma from "./prisma";
+import browser from "./routes/browser";
+import upload from "./routes/upload";
 
 const app = express();
 
@@ -37,19 +39,26 @@ app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
 
 app.use((req, res, next) => {
+	req.prisma = prisma;
 	res.locals.user = req.user;
 	return next();
 });
 
-app.get("/", (_req: Request, res: Response) => {
-	res.render("index", {
-		content: "welcome",
-	});
+app.get("/", (req: Request, res: Response, next: NextFunction) => {
+	if (!req.isAuthenticated()) {
+		return res.render("index", {
+			content: "welcome",
+		});
+	}
+
+	next();
 });
 
+app.use("/", browser);
 app.get("/login", auth.unauthenticatedOnly, login.get);
 app.post("/login", auth.unauthenticatedOnly, auth.login);
 app.get("/logout", auth.authenticatedOnly, auth.logout);
+app.use("/upload", auth.authenticatedOnly, upload);
 
 app.use((_req: Request, res: Response) => {
 	res.status(404).render("index", {

@@ -11,6 +11,7 @@ model User {
 	id       Int    @id @default(autoincrement())
 	username String @unique
 	password String
+	files    File[]
 }
 
 model Session {
@@ -18,4 +19,14 @@ model Session {
 	sid       String   @unique
 	data      String
 	expiresAt DateTime
+}
+
+model File {
+	id          Int      @id @default(autoincrement())
+	name        String
+	storageName String
+	size        Int
+	uploadedAt  DateTime @default(now())
+	user        User     @relation(fields: [userId], references: [id])
+	userId      Int
 }

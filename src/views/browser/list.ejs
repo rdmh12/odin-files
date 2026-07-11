@@ -1,0 +1,15 @@
+<h1>List of files</h1>
+<table>
+	<tr>
+		<th class="stretch">Name</th>
+		<th>Size</th>
+		<th>Uploaded</th>
+	</tr>
+<% files.forEach((file) => { %>
+	<tr>
+		<td class="stretch"><%= file.name %></th>
+		<td><%= file.size %></th>
+		<td><%= file.uploadedAt.toLocaleString() %></th>
+	</tr>
+<% }) %>
+</table>
