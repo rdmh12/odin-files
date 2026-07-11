@@ -47,9 +47,9 @@ app.get("/", (_req: Request, res: Response) => {
 	});
 });
 
-app.get("/login", login.get);
-app.post("/login", auth.login);
-app.get("/logout", auth.logout);
+app.get("/login", auth.unauthenticatedOnly, login.get);
+app.post("/login", auth.unauthenticatedOnly, auth.login);
+app.get("/logout", auth.authenticatedOnly, auth.logout);
 
 app.use((_req: Request, res: Response) => {
 	res.status(404).render("index", {

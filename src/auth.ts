@@ -43,3 +43,21 @@ export function logout(req: Request, res: Response, next: NextFunction) {
 		return res.redirect("/");
 	});
 }
+
+export function authenticatedOnly(
+	req: Request,
+	res: Response,
+	next: NextFunction,
+) {
+	if (!req.isAuthenticated()) return res.render("index", { content: "401" });
+	return next();
+}
+
+export function unauthenticatedOnly(
+	req: Request,
+	res: Response,
+	next: NextFunction,
+) {
+	if (req.isAuthenticated()) return res.redirect("/");
+	return next();
+}

@@ -8,12 +8,14 @@
   </head>
   <body>
     <div id="root">
-			<% if (locals.user) { %>
-			<div>Logged in as <span class="bold"><%= user.username %></span></div>
-			<a href="/logout">Log out</a>
-			<% } else { %>
-			<a href="/login">Log in</a>
-			<% } %>
+			<div class="flex-row gap-m">
+				<% if (locals.user) { %>
+				<div class="stretch">Logged in as <span class="bold"><%= user.username %></span></div>
+				<a href="/logout">Log out</a>
+				<% } else { %>
+				<a href="/login">Log in</a>
+				<% } %>
+			</div>
 			<%- include(content) %>
     </div>
   </body>
