@@ -1,15 +1,42 @@
-<h1>List of files</h1>
+<div class="flex-row">
+	<div class="stretch">
+		<a href="/d/">Root</a>
+		<% if (locals.directory) { %>
+		&gt;
+		<a href="/d/<%= directory.name %>"><%= directory.name %></a>
+		<% } %>
+	</div>
+	<div class="flex-row gap-m">
+		<a href="/upload<%= locals.directory ? `?d=${encodeURIComponent(directory.name)}` : "" %>">Upload file</a>
+		<% if (locals.directory) { %>
+		<a href="/directory/<%= directory.id %>/edit">Rename directory</a>
+		<% } else { %>
+		<a href="/directory/new">Create directory</a>
+		<% } %>
+	</div>
+</div>
 <table>
 	<tr>
 		<th class="stretch">Name</th>
 		<th>Size</th>
 		<th>Uploaded</th>
 	</tr>
-<% files.forEach((file) => { %>
-	<tr>
-		<td class="stretch"><%= file.name %></th>
-		<td><%= file.size %></th>
-		<td><%= file.uploadedAt.toLocaleString() %></th>
-	</tr>
-<% }) %>
+	<% if (locals.directories) { %>
+		<% directories.forEach((directory) => { %>
+			<tr>
+				<td class="stretch" colspan=3><a href="/d/<%= directory.name %>"><%= directory.name %></td>
+			</tr>
+		<% }) %>
+	<% } else { %>
+			<tr>
+				<td class="stretch" colspan=3><a href="/d/">..</a></td>
+			</tr>
+	<% } %>
+	<% files.forEach((file) => { %>
+		<tr>
+			<td class="stretch"><%= file.name %></th>
+			<td><%= file.size %></th>
+			<td><%= file.uploadedAt.toLocaleString() %></td>
+		</tr>
+	<% }) %>
 </table>

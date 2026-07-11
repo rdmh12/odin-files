@@ -11,6 +11,7 @@ import * as auth from "./auth";
 import * as login from "./controllers/login";
 import prisma from "./prisma";
 import browser from "./routes/browser";
+import directory from "./routes/directory";
 import upload from "./routes/upload";
 
 const app = express();
@@ -44,21 +45,22 @@ app.use((req, res, next) => {
 	return next();
 });
 
-app.get("/", (req: Request, res: Response, next: NextFunction) => {
+app.get("/", (req: Request, res: Response) => {
 	if (!req.isAuthenticated()) {
 		return res.render("index", {
 			content: "welcome",
 		});
 	}
 
-	next();
+	res.redirect("/d/");
 });
 
-app.use("/", browser);
+app.use("/d", auth.authenticatedOnly, browser);
 app.get("/login", auth.unauthenticatedOnly, login.get);
 app.post("/login", auth.unauthenticatedOnly, auth.login);
 app.get("/logout", auth.authenticatedOnly, auth.logout);
 app.use("/upload", auth.authenticatedOnly, upload);
+app.use("/directory", auth.authenticatedOnly, directory);
 
 app.use((_req: Request, res: Response) => {
 	res.status(404).render("index", {

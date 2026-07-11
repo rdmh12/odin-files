@@ -8,10 +8,11 @@ datasource db {
 }
 
 model User {
-	id       Int    @id @default(autoincrement())
-	username String @unique
-	password String
-	files    File[]
+	id          Int    @id @default(autoincrement())
+	username    String @unique
+	password    String
+	files       File[]
+	directories Directory[]
 }
 
 model Session {
@@ -22,11 +23,23 @@ model Session {
 }
 
 model File {
-	id          Int      @id @default(autoincrement())
+	id          Int        @id @default(autoincrement())
 	name        String
 	storageName String
 	size        Int
-	uploadedAt  DateTime @default(now())
-	user        User     @relation(fields: [userId], references: [id])
+	uploadedAt  DateTime   @default(now())
+	user        User       @relation(fields: [userId], references: [id])
 	userId      Int
+	directory   Directory? @relation(fields: [directoryId], references: [id])
+	directoryId Int?
+}
+
+model Directory {
+	id          Int     @id @default(autoincrement())
+	name        String
+	files       File[]
+	user        User    @relation(fields: [userId], references: [id])
+	userId      Int
+
+	@@unique([name, userId])
 }
