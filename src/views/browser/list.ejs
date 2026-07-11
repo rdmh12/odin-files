@@ -5,6 +5,11 @@
 		<th>Size</th>
 		<th>Uploaded</th>
 	</tr>
+<% directories.forEach((directory) => { %>
+	<tr>
+		<td class="stretch" colspan=3><%= directory.name %></th>
+	</tr>
+<% }) %>
 <% files.forEach((file) => { %>
 	<tr>
 		<td class="stretch"><%= file.name %></th>

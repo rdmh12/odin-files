@@ -1,0 +1,9 @@
+<h1>New directory</h1>
+
+<form action="<%= action %>" method="post" class="flex-col gap-m">
+	<input type="text" name="name" placeholder="Directory name" required value="<%= directory.name %>" />
+	<% if (errors.name) { %>
+	<div class="input-error"><%= errors.name.msg %></div>
+	<% } %>
+	<button type="submit">Create</button>
+</form>

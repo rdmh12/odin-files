@@ -12,6 +12,7 @@
 				<a href="/">Home</a>
 				<% if (locals.user) { %>
 				<div class="stretch">Logged in as <span class="bold"><%= user.username %></span></div>
+				<a href="/directory/new">Create directory</a>
 				<a href="/upload">Upload file</a>
 				<a href="/logout">Log out</a>
 				<% } else { %>
