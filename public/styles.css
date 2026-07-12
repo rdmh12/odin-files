@@ -3,3 +3,24 @@
 h1 {
 	font-size: 1.3rem;
 }
+
+.browser-list {
+	display: grid;
+	grid-template-columns: auto 1fr auto auto;
+}
+
+.browser-list-row {
+	padding: 0.7em 1em;
+	font-size: 0.9rem;
+	font-weight: 500;
+	border-bottom: 1px solid var(--color-light-gray);
+}
+
+.browser-list-head {
+	color: var(--color-gray);
+	font-weight: normal;
+}
+
+.browser-list-directory {
+	grid-column: 2 / -1;
+}

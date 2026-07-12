@@ -110,7 +110,7 @@ td {
 }
 
 :where(th, td):not(.stretch) {
-	width: 0;
+	width: 32px;
 	white-space: nowrap;
 }
 
