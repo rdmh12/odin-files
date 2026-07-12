@@ -12,6 +12,7 @@ import * as login from "./controllers/login";
 import prisma from "./prisma";
 import browser from "./routes/browser";
 import directory from "./routes/directory";
+import file from "./routes/file";
 import upload from "./routes/upload";
 
 const app = express();
@@ -61,6 +62,7 @@ app.post("/login", auth.unauthenticatedOnly, auth.login);
 app.get("/logout", auth.authenticatedOnly, auth.logout);
 app.use("/upload", auth.authenticatedOnly, upload);
 app.use("/directory", auth.authenticatedOnly, directory);
+app.use("/file", auth.authenticatedOnly, file);
 
 app.use((_req: Request, res: Response) => {
 	res.status(404).render("index", {

@@ -34,7 +34,7 @@
 	<% } %>
 	<% files.forEach((file) => { %>
 		<tr>
-			<td class="stretch"><%= file.name %></th>
+			<td class="stretch"><a href="/file/<%= file.id %>/download"><%= file.name %></a></th>
 			<td><%= file.size %></th>
 			<td><%= file.uploadedAt.toLocaleString() %></td>
 		</tr>
